@@ -69,13 +69,44 @@
     footer { border-top:1px solid var(--line); padding: 32px 0; text-align:center; color:var(--muted); font-size:.9rem; }
     footer .social { justify-content:center; margin-bottom:16px; }
 
+    /* ===== Effects ===== */
+    #progress { position: fixed; top:0; left:0; height:3px; width:0; background: linear-gradient(90deg,#38bdf8,#818cf8); z-index: 20; }
+    #hero { position: relative; overflow: hidden; }
+    #hero .wrap { position: relative; z-index: 1; }
+    #bg { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+    .cursor { color: var(--accent); animation: blink 1s steps(1) infinite; margin-left:2px; }
+    @keyframes blink { 50% { opacity: 0; } }
+    #hero h1 { background: linear-gradient(90deg,#e2e8f0,#38bdf8,#818cf8,#e2e8f0); background-size: 300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation: shine 8s linear infinite; }
+    @keyframes shine { to { background-position: -300% 0; } }
+    .reveal { opacity:0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity:1; transform:none; }
+    .job, .card, .contact div, .details { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .job:hover, .card:hover, .contact div:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 30px -12px #38bdf866; }
+    .reveal.in.job:hover, .reveal.in.card:hover { transform: translateY(-4px); }
+    nav a { position: relative; padding: 4px 0; }
+    nav a::after { content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0; background:var(--accent); transition: width .25s; }
+    nav a:hover::after, nav a.active::after { width:100%; }
+    nav a.active { color: var(--accent); }
+    .social a { transition: transform .2s, border-color .2s, color .2s; }
+    .social a:hover { transform: translateY(-3px); }
+    #top { position: fixed; right: 20px; bottom: 20px; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--accent); font-size:1.1rem; cursor:pointer; opacity:0; pointer-events:none; transition: opacity .3s, transform .2s; z-index: 15; }
+    #top.show { opacity:1; pointer-events:auto; }
+    #top:hover { transform: translateY(-3px); border-color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity:1; transform:none; transition:none; }
+      #hero h1, .cursor { animation:none; }
+      html { scroll-behavior: auto; }
+    }
+
     @media (max-width: 760px) {
       .about { grid-template-columns: 1fr; }
       nav ul { gap: 14px; }
       #hero { padding: 70px 0 60px; }
     }
     @media print {
-      header.nav, .social, footer { display:none; }
+      header.nav, .social, footer, #bg, #progress, #top { display:none; }
+      .reveal { opacity:1 !important; transform:none !important; }
+      #hero h1 { color:#000; background:none; -webkit-background-clip:initial; background-clip:initial; }
       body { background:#fff; color:#000; }
       .job, .card, .details, .contact div { background:#fff; border-color:#ccc; }
       .job li, .tech, #hero p { color:#222; }
@@ -84,6 +115,8 @@
   </style>
 </head>
 <body>
+<div id="progress"></div>
+<button id="top" aria-label="Back to top">↑</button>
 
 <header class="nav">
   <div class="wrap">
@@ -103,8 +136,9 @@
 <main>
   <!-- HERO -->
   <section id="hero">
+    <canvas id="bg" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="kicker">MuleSoft · API-Led Connectivity</div>
+      <div class="kicker"><span id="typed">MuleSoft · API-Led Connectivity</span><span class="cursor">|</span></div>
       <h1>Javier Isael Garcia Rosales</h1>
       <p>Technical Developer Lead building scalable enterprise integrations and leading MuleSoft teams.</p>
       <div class="social">
@@ -233,5 +267,98 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal (staggered)
+  var targets = document.querySelectorAll('h2, .about > div, .details, .job, .card, .contact div');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((i % 4) * 80) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  // Typing effect
+  var typed = document.getElementById('typed');
+  if (typed && !reduce) {
+    var words = ['MuleSoft · API-Led Connectivity', 'Technical Developer Lead', 'Integration Architecture', 'Mule 4 · RAML · CI/CD'];
+    var w = 0, c = 0, del = false;
+    (function tick() {
+      var word = words[w];
+      typed.textContent = word.slice(0, c);
+      if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
+      if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+      c += del ? -1 : 1;
+      setTimeout(tick, del ? 35 : 70);
+    })();
+  }
+
+  // Scroll progress, back-to-top, active nav
+  var bar = document.getElementById('progress');
+  var topBtn = document.getElementById('top');
+  var links = document.querySelectorAll('nav a');
+  var secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    topBtn.classList.toggle('show', window.scrollY > 500);
+    var cur = 0;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+  // Hero particle network
+  var cv = document.getElementById('bg');
+  if (cv && !reduce) {
+    var ctx = cv.getContext('2d'), pts = [], W, H, mouse = { x: -999, y: -999 };
+    function size() {
+      W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight;
+      var n = Math.min(70, Math.floor(W * H / 14000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 });
+    }
+    size();
+    window.addEventListener('resize', size);
+    cv.parentElement.addEventListener('mousemove', function (e) {
+      var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    });
+    (function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.fillStyle = 'rgba(56,189,248,.7)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.283); ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+          if (d < 14000) {
+            ctx.strokeStyle = 'rgba(56,189,248,' + (0.25 * (1 - d / 14000)) + ')';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+        var mx = p.x - mouse.x, my = p.y - mouse.y, md = mx * mx + my * my;
+        if (md < 20000) {
+          ctx.strokeStyle = 'rgba(129,140,248,' + (0.5 * (1 - md / 20000)) + ')';
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+})();
+</script>
 </body>
 </html>
