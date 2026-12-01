@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Javier Isael Garcia Rosales — MuleSoft Technical Lead</title>
+  <meta name="description" content="Resume of Javier Isael Garcia Rosales, MuleSoft Technical Developer Lead.">
+  <style>
+    :root { --bg:#0f172a; --bg2:#111c33; --card:#16223d; --fg:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --line:#24324f; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header.nav { position: sticky; top: 0; z-index: 10; background: rgba(15,23,42,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header.nav .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
+    .brand { font-weight: 700; color: var(--fg); }
+    nav ul { display:flex; gap: 24px; list-style:none; margin:0; padding:0; }
+    nav a { color: var(--muted); font-size:.95rem; }
+    nav a:hover { color: var(--accent); text-decoration:none; }
+
+    /* Hero */
+    #hero { padding: 110px 0 90px; background: radial-gradient(900px 400px at 20% 0%, #1e3a5f55, transparent); }
+    #hero .kicker { color: var(--accent); font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:.85rem; }
+    #hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height:1.1; margin: 10px 0; letter-spacing:-.02em; }
+    #hero p { color: var(--muted); font-size:1.2rem; max-width: 640px; margin: 0 0 24px; }
+    .social { display:flex; gap:12px; flex-wrap:wrap; }
+    .social a { border:1px solid var(--line); background:var(--card); padding:8px 16px; border-radius:999px; font-size:.9rem; color:var(--fg); }
+    .social a:hover { border-color: var(--accent); color: var(--accent); text-decoration:none; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    section:nth-of-type(even) { background: var(--bg2); }
+    h2 { font-size: 1.9rem; margin: 0 0 8px; }
+    h2::after { content:""; display:block; width:48px; height:3px; background:var(--accent); margin-top:10px; border-radius:2px; }
+    h3 { font-size:.85rem; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); margin: 40px 0 16px; }
+
+    /* About */
+    .about { display:grid; grid-template-columns: 1fr 280px; gap: 40px; margin-top: 28px; align-items:start; }
+    .details { list-style:none; margin:0; padding:20px; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+    .details li { padding: 8px 0; border-bottom:1px solid var(--line); display:flex; flex-direction:column; }
+    .details li:last-child { border:0; }
+    .details strong { font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+
+    /* Experience */
+    .job { background:var(--card); border:1px solid var(--line); border-radius:14px; padding: 24px 28px; margin-bottom: 20px; }
+    .job .top { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; }
+    .job h4 { margin:0; font-size:1.2rem; }
+    .job .date { color: var(--accent); font-size:.9rem; font-weight:600; }
+    .job .role { color: var(--muted); font-style: italic; margin: 2px 0 12px; }
+    .job ul { margin:0; padding-left: 20px; }
+    .job li { margin: 6px 0; color:#cbd5e1; }
+    .tech { margin: 16px 0 0; font-size:.92rem; color: var(--muted); }
+    .tech strong { color: var(--fg); }
+
+    /* Strengths */
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:14px; margin-top: 28px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; text-align:center; font-weight:600; }
+    .card:hover { border-color: var(--accent); }
+
+    /* Contact */
+    .contact { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-top:28px; }
+    .contact div { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+    .contact h4 { margin:0 0 4px; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); }
+
+    footer { border-top:1px solid var(--line); padding: 32px 0; text-align:center; color:var(--muted); font-size:.9rem; }
+    footer .social { justify-content:center; margin-bottom:16px; }
+
+    @media (max-width: 760px) {
+      .about { grid-template-columns: 1fr; }
+      nav ul { gap: 14px; }
+      #hero { padding: 70px 0 60px; }
+    }
+    @media print {
+      header.nav, .social, footer { display:none; }
+      body { background:#fff; color:#000; }
+      .job, .card, .details, .contact div { background:#fff; border-color:#ccc; }
+      .job li, .tech, #hero p { color:#222; }
+      section { padding: 24px 0; background:#fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <span class="brand">Javier Isael Garcia Rosales</span>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#strengths">Strengths</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="wrap">
+      <div class="kicker">MuleSoft · API-Led Connectivity</div>
+      <h1>Javier Isael Garcia Rosales</h1>
+      <p>Technical Developer Lead building scalable enterprise integrations and leading MuleSoft teams.</p>
+      <div class="social">
+        <a href="https://github.com/isael94">GitHub</a>
+        <a href="https://www.linkedin.com/in/javier-isael-garcia/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p>MuleSoft professional with 4+ years of experience designing, building and operating enterprise-grade APIs with Mule 4 and API-led connectivity across supply chain, ERP and CRM platforms.</p>
+          <p>Currently leading a team of 5 developers at Nestlé AMS, acting as the bridge between business stakeholders, solution architects and delivery teams, turning complex business needs into scalable technical solutions.</p>
+        </div>
+        <ul class="details">
+          <li><strong>Role</strong> Technical Developer Lead</li>
+          <li><strong>Company</strong> Nestlé AMS</li>
+          <li><strong>Education</strong> B.Eng. Computer Systems</li>
+          <li><strong>English</strong> Advanced</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="wrap">
+      <h2>Resume</h2>
+      <h3>Professional Experience</h3>
+
+      <article class="job">
+        <div class="top">
+          <h4>Nestlé AMS</h4>
+          <span class="date">August 2025 – Present</span>
+        </div>
+        <div class="role">Technical Developer Lead</div>
+        <ul>
+          <li>Lead and mentor a team of 5 MuleSoft developers, providing technical direction, code reviews, architectural guidance, and support throughout the software development lifecycle.</li>
+          <li>Serve as the primary liaison between business stakeholders, solution architects, and development teams, translating complex business requirements into scalable and actionable technical solutions.</li>
+          <li>Facilitate discovery, design, and requirement-gathering sessions with stakeholders across multiple markets, ensuring alignment between business objectives and integration architecture.</li>
+          <li>Define integration strategies, API specifications, system interactions, and technical designs following MuleSoft and enterprise architecture best practices.</li>
+          <li>Convert business processes, functional requirements, and market-specific regulations into detailed technical requirements, user stories, and implementation plans.</li>
+          <li>Collaborate with cross-functional teams including architects, product owners, QA teams, and external partners to deliver integration solutions that support business growth and operational efficiency.</li>
+          <li>Oversee development activities, sprint execution, technical estimations, risk management, and issue resolution across multiple concurrent initiatives.</li>
+          <li>Ensure adherence to API-led connectivity principles, governance standards, security requirements, and integration best practices across projects.</li>
+          <li>Lead stakeholder demos, technical workshops, and solution validations, ensuring delivered capabilities meet business expectations and project objectives.</li>
+          <li>Support production releases, incident resolution, performance optimization initiatives, and continuous improvement efforts across the integration landscape.</li>
+        </ul>
+        <p class="tech"><strong>Technology:</strong> MuleSoft, Mule 4, API-Led Connectivity, Anypoint Platform</p>
+      </article>
+
+      <article class="job">
+        <div class="top">
+          <h4>Alexion Pharmaceutical Inc.</h4>
+          <span class="date">April 2021 – July 2025</span>
+        </div>
+        <div class="role">MuleSoft Developer – IT</div>
+        <ul>
+          <li>Designed, developed, and deployed enterprise-grade APIs using Mule 4 and API-Led Connectivity architecture to streamline system integrations across supply chain, ERP, and CRM platforms.</li>
+          <li>Led the end-to-end API lifecycle, including RAML design, implementation, versioning, testing, and CI/CD automation, ensuring scalable and reusable services for internal and external stakeholders.</li>
+          <li>Proactively monitored API health, throughput, and error trends using Anypoint Monitoring and Splunk, implementing alerting mechanisms to minimize downtime and improve SLA compliance.</li>
+          <li>Resolved high-priority production issues, provided L3 support, and implemented permanent fixes to enhance platform reliability and resilience.</li>
+        </ul>
+        <p class="tech"><strong>Technology:</strong> Mule 4, RAML, Anypoint Monitoring, Splunk, CI/CD</p>
+      </article>
+
+      <h3>Education</h3>
+      <article class="job">
+        <div class="top">
+          <h4>Universidad del Valle de México</h4>
+          <span class="date">5 years</span>
+        </div>
+        <div class="role">Ingeniería en Sistemas Computacionales (Computer Systems Engineering)</div>
+      </article>
+
+      <h3>Languages</h3>
+      <article class="job">
+        <ul>
+          <li>Spanish — Native</li>
+          <li>English — Advanced</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section id="strengths">
+    <div class="wrap">
+      <h2>My Strengths</h2>
+      <div class="grid">
+        <div class="card">Team Leadership</div>
+        <div class="card">Mentoring</div>
+        <div class="card">Stakeholder Communication</div>
+        <div class="card">API Design</div>
+        <div class="card">Integration Architecture</div>
+        <div class="card">Problem Solving</div>
+        <div class="card">Agile Delivery</div>
+        <div class="card">Production Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact">
+        <div><h4>LinkedIn</h4><a href="https://www.linkedin.com/in/javier-isael-garcia/">linkedin.com/in/javier-isael-garcia</a></div>
+        <div><h4>GitHub</h4><a href="https://github.com/isael94">github.com/isael94</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="social">
+      <a href="https://github.com/isael94">GitHub</a>
+      <a href="https://www.linkedin.com/in/javier-isael-garcia/">LinkedIn</a>
+    </div>
+    <p>&copy; 2026 Javier Isael Garcia Rosales. All rights reserved. · <a href="#hero">Back to top ↑</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
